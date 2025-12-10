@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import "./globals.css";
+
 
 export default function Home() {
   const [email, setEmail] = useState("");
@@ -68,7 +70,7 @@ export default function Home() {
   return (
     <html>
       <body>
-        <div style={{ maxWidth: "400px", margin: "50px auto" }}>
+        <div  className="auth-container">
           <h1>{isLogin ? "Connexion" : "Inscription"}</h1>
           <form onSubmit={handleSubmit}>
             <input
@@ -87,7 +89,7 @@ export default function Home() {
               required
               style={{ width: "100%", marginBottom: "10px", padding: "8px" }}
             />
-            <button type="submit" style={{ width: "100%", padding: "8px" }}>
+            <button type="submit" className="toggle-link" >
               {isLogin ? "Se connecter" : "S'inscrire"}
             </button>
           </form>
@@ -107,20 +109,14 @@ export default function Home() {
           <p style={{ marginTop: "20px", textAlign: "center" }}>
             Ou{" "}
             <button
+              className="anon-link"
               onClick={handleAnonymous}
-              style={{
-                color: "blue",
-                textDecoration: "underline",
-                cursor: "pointer",
-                border: "none",
-                background: "none",
-              }}
             >
               signaler anonymement
             </button>
           </p>
 
-          {message && <p style={{ color: "red" }}>{message}</p>}
+          {message && <p className="error-message" >{message}</p>}
         </div>
       </body>
     </html>

@@ -1,4 +1,5 @@
 "use client";
+import "../globals.css";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -88,18 +89,18 @@ export default function Dashboard() {
     return (
         <html>
             <body>
-                <div style={{ display: "flex", padding: "20px", gap: "20px" }}>
+                <div className="dashboard-wrapper">
                     {/* Colonne gauche : liste */}
-                    <div style={{ flex: 1, border: "1px solid #ccc", padding: "10px", borderRadius: "8px" }}>
+                    <div className="card">
                         <h2>Mes signalements</h2>
                         {loading ? (
                             <p>Chargement...</p>
                         ) : signalements.length === 0 ? (
                             <p>Aucun signalement pour le moment.</p>
                         ) : (
-                            <ul>
+                            <ul className="report-list">
                                 {signalements.map((s) => (
-                                    <li key={s.id} style={{ marginBottom: "10px", borderBottom: "1px solid #eee", paddingBottom: "5px" }}>
+                                    <li key={s.id} className="report-item">
                                         <strong>{s.type}</strong> - {s.status}<br />
                                         {s.description}<br />
                                         {s.location && <em>Lieu: {s.location}</em>}<br />
@@ -111,9 +112,9 @@ export default function Dashboard() {
                     </div>
 
                     {/* Colonne droite : formulaire */}
-                    <div style={{ flex: 1, border: "1px solid #ccc", padding: "10px", borderRadius: "8px" }}>
+                    <div className="card">
                         <h2>Créer un signalement</h2>
-                        <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                        <form onSubmit={handleSubmit} className="form">
                             <input
                                 type="text"
                                 name="type"
@@ -142,12 +143,12 @@ export default function Dashboard() {
                                 value={formData.incident_date}
                                 onChange={handleChange}
                             />
-                            <button type="submit" style={{ padding: "10px", cursor: "pointer" }}>Envoyer</button>
+                            <button type="submit" className="submit-button">Envoyer</button>
                         </form>
                     </div>
                 </div>
-                <div style={{ display: "flex", justifyContent: "center" }}>
-                    <button onClick={handleLogout} style={{ marginBottom: "20px", padding: "8px", cursor: "pointer" }}>Déconnexion</button>
+                <div className="logout-container">
+                    <button onClick={handleLogout} className="logout-button">Déconnexion</button>
                 </div>
             </body>
         </html>

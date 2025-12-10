@@ -1,0 +1,219 @@
+/* ------------------------------ */
+/*        RESET + BASE STYLE      */
+/* ------------------------------ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: "Inter", sans-serif;
+  background: #f5f6f8;
+  color: #1d1d1f;
+  min-height: 100vh;
+}
+
+/* Centrage global */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+}
+
+/* ------------------------------ */
+/*         AUTH / LOGIN PAGE      */
+/* ------------------------------ */
+
+.auth-container {
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  animation: fadeIn 0.4s ease;
+}
+
+.auth-container h1 {
+  font-size: 28px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.auth-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-container input {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: all 0.2s;
+}
+
+.auth-container input:focus {
+  border-color: #6366f1;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+}
+
+.auth-container button[type="submit"] {
+  padding: 12px;
+  background: #6366f1;
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.auth-container button[type="submit"]:hover {
+  background: #4f52e0;
+}
+
+.toggle-link, .anon-link {
+  background: none;
+  border: none;
+  color: #6366f1;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.anon-link {
+  text-decoration: underline;
+}
+
+.error-message {
+  color: red;
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* ------------------------------ */
+/*            DASHBOARD           */
+/* ------------------------------ */
+
+.dashboard-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  width: 45%;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  animation: fadeIn 0.4s ease;
+}
+
+.card h2 {
+  margin-bottom: 15px;
+  font-size: 22px;
+}
+
+/* Liste des signalements */
+.report-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.report-item {
+  padding: 12px;
+  border-radius: 10px;
+  background: #f9fafc;
+  border: 1px solid #eee;
+}
+
+.report-item strong {
+  font-size: 18px;
+}
+
+/* Formulaire du dashboard */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form input, 
+.form textarea {
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  border: 1px solid #ddd;
+  resize: none;
+  transition: 0.2s;
+}
+
+.form textarea {
+  min-height: 120px;
+}
+
+.form input:focus, 
+.form textarea:focus {
+  border-color: #6366f1;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+}
+
+.submit-button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #6366f1;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.2s;
+}
+
+.submit-button:hover {
+  background: #4f52e0;
+}
+
+.logout-container {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+}
+
+.logout-button {
+  padding: 10px 20px;
+  background: #ef4444;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.logout-button:hover {
+  background: #dc2626;
+}
+
+/* ------------------------------ */
+/*            ANIMATION           */
+/* ------------------------------ */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
