@@ -1,6 +1,10 @@
 # Projet CAI
 ## Prochaine étape :
-- #### Faire les reports du déshboard en bouton qui mènent vers la page du report en question, mettre juste le type de l'infraction et la date.
-- #### Mettre en place l'affichage dynamique des reports avec les slugs. Vérifier qu'ils sont accessible uniquement par l'user connecté **(auth.middleware.ts)**
-- #### Mettre en place la partie commentaire sur les slugs reports. Les commentaires doivent être stockés dans la base de donnée.
-- #### Faire un dashboard pour les policier et un pour les admins.
+- #### Mettre en place la partie commentaire sur les slugs reports. Les commentaires doivent être stockés dans la base de donnée. Il faudra surement faire une route qui récupère les commentaires d'un report pour les afficher sous celui-ci.
+- #### Développer le dashboard des admins et des policers
+
+
+## Infos :
+- #### Les citoyens peuvent soumettre des signalements, les regarder les détails et la map (à venir), mettre un commentaire / une question sous un report.
+- #### Les policier pourront voir tous les reports, ils pouront les filtrer, rechercher et trier. Voir les détails d'un report
+- #### Les admins auront en plus des actions de la police, la liste de tous les user, avec la possiblité de les supprimer, supprimer/consulter tous leurs reports et mettre à jour leur rôle. Ils auront aussi accès aux statistiques

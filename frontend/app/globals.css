@@ -139,6 +139,11 @@ body {
   border: 1px solid #eee;
 }
 
+.report-item a {
+  color: black;
+  text-decoration: none;
+}
+
 .report-item strong {
   font-size: 18px;
 }

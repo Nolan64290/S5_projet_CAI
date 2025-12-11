@@ -51,10 +51,6 @@ export const getUserReports = async (req: AuthRequest, res: Response) => {
 export const updateReportStatus = async (req: AuthRequest, res: Response) => {
   const { id } = req.params;
   const { status } = req.body;
-
-  // Ici tu pourrais vérifier si req.user est admin/police
-  // Par ex: if (!req.user?.isAdmin) return res.status(403).json({ error: "Non autorisé" });
-
   try {
     const query = `
       UPDATE reports
@@ -72,6 +68,30 @@ export const updateReportStatus = async (req: AuthRequest, res: Response) => {
       message: "Statut mis à jour",
       report: result.rows[0],
     });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ error: "Erreur serveur" });
+  }
+};
+
+// Récupérer un report par ID
+export const getReportById = async (req: AuthRequest, res: Response) => {
+  const { id } = req.params;
+
+  if (!req.user) return res.status(401).json({ error: "Utilisateur non identifié" });
+
+  try {
+    const query = `
+      SELECT * FROM reports
+      WHERE id = $1 AND user_id = $2
+    `;
+    const result = await db.query(query, [id, req.user.id]);
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({ error: "Signalement introuvable" });
+    }
+
+    return res.json({ report: result.rows[0] });
   } catch (error) {
     console.error(error);
     return res.status(500).json({ error: "Erreur serveur" });

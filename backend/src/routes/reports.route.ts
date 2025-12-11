@@ -6,12 +6,14 @@ import {verifyToken} from "../middleware/auth.middleware";
 const {
   createReport,
   getUserReports,
-  updateReportStatus
+  updateReportStatus,
+  getReportById
 } = require("../controllers/reports.controller");
 
 router.post("/", verifyToken, createReport);
 router.get("/", verifyToken, getUserReports);
 router.patch("/:id/status", verifyToken, updateReportStatus);
+router.get("/:id", verifyToken, getReportById);
 
 export default router;
 

@@ -10,9 +10,10 @@ export default function Home() {
   const [isLogin, setIsLogin] = useState(true);
   const [message, setMessage] = useState("");
 
+  // Fonction HandleSubmit :
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
+    // Choix de l'url
     const url = isLogin
       ? "http://localhost:5000/api/auth/login"
       : "http://localhost:5000/api/auth/register";
@@ -30,10 +31,34 @@ export default function Home() {
         setMessage(data.error || "Erreur");
         return;
       }
-
       if (isLogin) {
         localStorage.setItem("token", data.token);
-        window.location.href = "/dashboard";
+        const payload = parseJwt(data.token);
+        if (!payload || !payload.role) {
+          console.log("Erreur - rôle manquant");
+          return;
+        }
+        switch (payload.role) {
+          // Role = Admin
+          case "admin":
+            console.log("Admin case");
+            window.location.href = "/dashboardAdmin";
+            break;
+          // Role = Police
+          case "police":
+            console.log("Police case");
+            window.location.href = "/dashboardPolice";
+            return;
+          // Role = Citoyen
+          case "citoyen":
+            console.log("citoyen case");
+            window.location.href = "/dashboard";
+            break;
+          default:
+            console.log("Default case");
+            window.location.href = "/dashboard";
+        }
+        return;
       } else {
         setMessage("Inscription réussie ! Vous pouvez maintenant vous connecter.");
         setIsLogin(true);
@@ -53,19 +78,27 @@ export default function Home() {
           password: "anonyme",
         }),
       });
-
       const data = await res.json();
       if (!res.ok || !data.token) {
         setMessage("Impossible de se connecter comme anonyme");
         return;
       }
-
       localStorage.setItem("token", data.token);
       window.location.href = "/dashboardAno";
     } catch (err) {
       setMessage("Erreur serveur");
     }
   };
+
+  // Décodage du token pour récupérer le rôle
+  function parseJwt(token: string) {
+    try {
+      return JSON.parse(atob(token.split(".")[1]));
+    } catch (e) {
+      return null;
+    }
+  };
+
 
   return (
     <div className="auth-container">

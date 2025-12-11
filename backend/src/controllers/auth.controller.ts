@@ -59,10 +59,15 @@ export const login = async (req: Request, res: Response) => {
 
         // Création du token JWT
         const token = jwt.sign(
-            { id: user.id, email: user.email },
+            {
+                id: user.id,
+                email: user.email,
+                role: user.role
+            },
             process.env.JWT_SECRET!,
             { expiresIn: "24h" }
         );
+
 
         // Retourne la réponse avec le token
         return res.json({ token });
