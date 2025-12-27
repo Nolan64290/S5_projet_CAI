@@ -1,14 +1,7 @@
 "use client";
 
 import Link from "next/link";
-
-interface Report {
-  id: number;
-  type: string;
-  description: string;
-  status: string;
-  incident_date?: string;
-}
+import { Report } from "@/app/types/report";
 
 export default function ReportList({ reports }: { reports: Report[] }) {
   if (reports.length === 0) return <p>Aucun signalement pour le moment.</p>;
@@ -19,7 +12,7 @@ export default function ReportList({ reports }: { reports: Report[] }) {
         <li key={s.id} className="report-item">
           <Link href={`/dashboard/reports/${s.id}`}>
             <div className="report-link">
-              <strong >{s.type}</strong>  
+              <strong >{s.type}</strong>
               <br />
               <span>{new Date(s.incident_date || "").toLocaleDateString()}</span>
               <br />

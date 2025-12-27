@@ -10,9 +10,11 @@ export default function ReportForm({ token, onSuccess }: any) {
     incident_date: "",
   });
 
+  // Fonction handleChange, pour récupérer les valeurs du form à chaque modif :
   const handleChange = (e: any) =>
     setFormData({ ...formData, [e.target.name]: e.target.value });
 
+  // Fonction handleSubmit :
   const handleSubmit = async (e: any) => {
     e.preventDefault();
     const res = await fetch("http://localhost:5000/api/reports", {

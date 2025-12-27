@@ -3,15 +3,12 @@
 import { use, useEffect, useState } from "react";
 
 export default function ReportDetail({ params }: { params: Promise<{ id: string }> }) {
-
   const { id } = use(params);
-
   const [report, setReport] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
-
     fetch(`http://localhost:5000/api/reports/${id}`, {
       headers: { Authorization: `Bearer ${token}` }
     })

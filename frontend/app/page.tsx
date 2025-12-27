@@ -68,6 +68,7 @@ export default function Home() {
     }
   };
 
+  // Fonction HandleSubmit pour l'utilisateur anonyme :
   const handleAnonymous = async () => {
     try {
       const res = await fetch("http://localhost:5000/api/auth/login", {

@@ -6,16 +6,7 @@ import { useRouter } from "next/navigation";
 import ReportList from "./components/ReportList";
 import ReportForm from "./components/ReportForm";
 import LogoutButton from "../components/LogoutButton";
-
-interface Report {
-  id: number;
-  type: string;
-  description: string;
-  location?: string;
-  incident_date?: string;
-  status: string;
-  created_at: string;
-}
+import { Report } from "../types/report";
 
 export default function Dashboard() {
   const [token, setToken] = useState<string | null>(null);
