@@ -1,12 +1,18 @@
 import { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 
+// Interface du payload du token :
 interface JwtPayload {
   id: number;
   email: string;
 }
 
-export const verifyToken = (req: Request, res: Response, next: NextFunction) => {
+// Interface de la requête
+interface AuthRequest extends Request {
+  user?: { id: number; email: string };
+}
+
+export const verifyToken = (req: AuthRequest, res: Response, next: NextFunction) => {
   const authHeader = req.headers["authorization"];
   const token = authHeader && authHeader.split(" ")[1];
 
@@ -14,8 +20,7 @@ export const verifyToken = (req: Request, res: Response, next: NextFunction) => 
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET!) as JwtPayload;
-    // @ts-ignore
-    req.user = decoded; // tu peux stocker les infos utilisateur sur req.user
+    req.user = decoded;
     next();
   } catch (err) {
     return res.status(403).json({ error: "Token invalide" });

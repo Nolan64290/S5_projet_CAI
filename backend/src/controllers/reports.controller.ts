@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { db } from "../config/db";
 
-// Pour TypeScript : si tu stockes user via middleware
+// Interface de la requête
 interface AuthRequest extends Request {
   user?: { id: number; email: string };
 }
@@ -9,7 +9,6 @@ interface AuthRequest extends Request {
 // Créer un nouveau signalement
 export const createReport = async (req: AuthRequest, res: Response) => {
   const { type, description, location, incident_date } = req.body;
-
   if (!req.user) return res.status(401).json({ error: "Utilisateur non identifié" });
 
   try {
@@ -94,6 +93,25 @@ export const getReportById = async (req: AuthRequest, res: Response) => {
     return res.json({ report: result.rows[0] });
   } catch (error) {
     console.error(error);
+    return res.status(500).json({ error: "Erreur serveur" });
+  }
+};
+
+// Récupérer tous les signalements
+export const getAllReports = async (req: AuthRequest, res: Response) => {
+  try {
+    const query = `
+      SELECT
+      r.*,
+      u.email AS user_email
+      FROM reports r
+      JOIN users u ON r.user_id = u.id
+      ORDER BY r.incident_date DESC
+    `;
+    const result = await db.query(query);
+    return res.json({ reports: result.rows });
+  } catch (error) {
+    console.log(error);
     return res.status(500).json({ error: "Erreur serveur" });
   }
 };
