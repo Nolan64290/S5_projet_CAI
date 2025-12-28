@@ -115,3 +115,29 @@ export const getAllReports = async (req: AuthRequest, res: Response) => {
     return res.status(500).json({ error: "Erreur serveur" });
   }
 };
+
+// Récupérer le report d'un utilisateur par la police
+export const getReportByIdForPolice = async (req: AuthRequest, res: Response) => {
+  const { id } = req.params;
+
+  if (!req.user) return res.status(401).json({ error: "Utilisateur non identifié" });
+
+  try {
+    const query = `
+      SELECT r.*, u.email AS user_email
+      FROM reports r
+      JOIN users u ON r.user_id = u.id
+      WHERE r.id = $1
+    `;
+    const result = await db.query(query, [id]);
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({ error: "Signalement introuvable" });
+    }
+
+    return res.json({ report: result.rows[0] });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ error: "Erreur serveur" });
+  }
+};

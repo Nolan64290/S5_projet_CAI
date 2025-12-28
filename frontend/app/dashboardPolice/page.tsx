@@ -33,13 +33,13 @@ export default function Dashboard() {
             });
 
             if (!res.ok) {
-                return console.error("Erreur :", await res.json());
+                return console.log("Erreur :", await res.json());
             }
 
             const data = await res.json();
             setSignalements(data.reports);
         } catch (error) {
-            console.error("Erreur fetch:", error);
+            console.log("Erreur fetch:", error);
         } finally {
             setLoading(false);
         }

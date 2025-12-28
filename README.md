@@ -1,7 +1,6 @@
 # Projet CAI
 ## **Prochaine étape** :
 - #### Mettre en place la partie commentaire sur les slugs reports. Les commentaires doivent être stockés dans la base de donnée. Il faudra surement faire une route qui récupère les commentaires d'un report pour les afficher sous celui-ci.
-- #### Faire en sorte que l'on puisse afficher un report en détail dans le dashboardPolice.
 
 
 ## **Infos** :
@@ -41,6 +40,8 @@
     - `router.patch("/:id/status", verifyToken, updateReportStatus);`
 
     - `router.get("/:id", verifyToken, getReportById);`
+
+    - `router.get("/police/:id", verifyToken, verifyPolice, getReportByIdForPolice);`
 - #### users.route.ts
     - `router.get("/", verifyToken, verifyAdmin, getAllUsers);`
 
