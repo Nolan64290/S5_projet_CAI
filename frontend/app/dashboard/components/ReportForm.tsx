@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useCallback } from "react";
+import MapPicker from "./MapPicker";
 
 export default function ReportForm({ token, onSuccess }: any) {
   const [formData, setFormData] = useState({
@@ -8,6 +9,8 @@ export default function ReportForm({ token, onSuccess }: any) {
     description: "",
     location: "",
     incident_date: "",
+    latitude: null as number | null,
+    longitude: null as number | null,
   });
 
   // Fonction handleChange, pour récupérer les valeurs du form à chaque modif :
@@ -17,6 +20,12 @@ export default function ReportForm({ token, onSuccess }: any) {
   // Fonction handleSubmit :
   const handleSubmit = async (e: any) => {
     e.preventDefault();
+
+    if (!formData.latitude || !formData.longitude) {
+      alert("Veuillez sélectionner un emplacement sur la carte.");
+      return;
+    }
+
     const res = await fetch("http://localhost:5000/api/reports", {
       method: "POST",
       headers: {
@@ -27,7 +36,14 @@ export default function ReportForm({ token, onSuccess }: any) {
     });
 
     if (res.ok) {
-      setFormData({ type: "", description: "", location: "", incident_date: "" });
+      setFormData({
+        type: "",
+        description: "",
+        location: "",
+        incident_date: "",
+        latitude: null,
+        longitude: null,
+      });
       onSuccess();
     }
   };
@@ -41,6 +57,9 @@ export default function ReportForm({ token, onSuccess }: any) {
       <input name="location" value={formData.location} onChange={handleChange} placeholder="Lieu" />
 
       <input type="datetime-local" name="incident_date" value={formData.incident_date} onChange={handleChange} />
+      
+      <h4>📍 Sélectionne l'emplacement</h4>
+      <MapPicker onSelect={(lat: number, lng: number) => setFormData({ ...formData, latitude: lat, longitude: lng })} />
 
       <button type="submit" className="submit-button">Envoyer</button>
     </form>
