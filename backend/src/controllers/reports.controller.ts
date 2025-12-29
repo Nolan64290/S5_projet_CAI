@@ -8,16 +8,16 @@ interface AuthRequest extends Request {
 
 // Créer un nouveau signalement
 export const createReport = async (req: AuthRequest, res: Response) => {
-  const { type, description, location, incident_date } = req.body;
+  const { type, description, location, incident_date, latitude, longitude } = req.body;
   if (!req.user) return res.status(401).json({ error: "Utilisateur non identifié" });
 
   try {
     const query = `
-      INSERT INTO reports (user_id, type, description, location, incident_date)
-      VALUES ($1, $2, $3, $4, $5)
+      INSERT INTO reports (user_id, type, description, location, incident_date, latitude, longitude)
+      VALUES ($1, $2, $3, $4, $5, $6, $7)
       RETURNING *
     `;
-    const values = [req.user.id, type, description, location, incident_date];
+    const values = [req.user.id, type, description, location, incident_date, latitude, longitude];
 
     const result = await db.query(query, values);
 
