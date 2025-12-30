@@ -3,6 +3,7 @@
 - #### Mettre en place la partie commentaire sur les slugs reports. Les commentaires doivent être stockés dans la base de donnée. Il faudra surement faire une route qui récupère les commentaires d'un report pour les afficher sous celui-ci.
 - #### Afficher sur le dashboardAdmin la carte avec l'emplacement de tous les reports avec affichage d'un pin rouge vert si résolu, jaune si en cours et rouge si soumis
 - #### Ajouter la possibilité de trier et filtrer les reports sur le dashboardPolice
+- #### Ajouter une barre de recherche pour le MapPicker pour trouver plus facilement un lieu
 
 
 ## **Infos** :
