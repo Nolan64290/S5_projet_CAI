@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import LogoutButton from "../components/LogoutButton";
 import UserList from "./components/UserList";
 import { User } from "../types/user";
+import AllReportsMap from "./components/AllReportMap";
 
 export default function DashboardAdmin() {
   const [token, setToken] = useState<string | null>(null);
@@ -52,6 +53,10 @@ export default function DashboardAdmin() {
 
       <div className="card">
         {loading ? <p>Chargement des utilisateurs...</p> : <UserList users={users} />}
+      </div>
+
+      <div className="card">
+          <AllReportsMap />
       </div>
 
       <LogoutButton />
