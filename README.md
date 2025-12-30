@@ -21,6 +21,7 @@
 - #### reports.controller.ts
     - createReport
     - getAllReports
+    - getAllReportsForAdmin
     - getReportById
     - updateReportStatus
     - getUserReports
@@ -40,6 +41,8 @@
     - `router.get("/", verifyToken, getUserReports);`
 
     - `router.get("/all", verifyToken, verifyPolice, getAllReports);`
+
+    - `router.get("/admin/all", verifyToken, verifyAdmin, getAllReportsForAdmin);`
 
     - `router.patch("/:id/status", verifyToken, updateReportStatus);`
 

@@ -116,6 +116,19 @@ export const getAllReports = async (req: AuthRequest, res: Response) => {
   }
 };
 
+// Récupérer tous les signalements pour les admins
+export const getAllReportsForAdmin = async (req: AuthRequest, res: Response) => {
+  try {
+    const result = await db.query(
+      "SELECT * FROM reports"
+    );
+    return res.status(200).json({ reports: result.rows });
+  } catch (err) {
+    console.error("Error fetching reports:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
 // Récupérer le report d'un utilisateur par la police
 export const getReportByIdForPolice = async (req: AuthRequest, res: Response) => {
   const { id } = req.params;
