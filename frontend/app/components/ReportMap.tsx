@@ -1,34 +1,38 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import L from "leaflet";
-
-// Import dynamique pour les éléments permettant l'affichage de la carte
-const MapContainer = dynamic(
-    () => import("react-leaflet").then((mod) => mod.MapContainer),
-    { ssr: false }
-);
-const TileLayer = dynamic(
-    () => import("react-leaflet").then((mod) => mod.TileLayer),
-    { ssr: false }
-);
-const Marker = dynamic(
-    () => import("react-leaflet").then((mod) => mod.Marker),
-    { ssr: false }
-);
-const Popup = dynamic(
-    () => import("react-leaflet").then((mod) => mod.Popup),
-    { ssr: false }
-);
-
-// Apparence du marqueur de la position
-const markerIcon = L.icon({
-    iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
-    iconSize: [25, 41],
-    iconAnchor: [12, 41],
-});
+import { useEffect, useState } from "react";
+import "leaflet/dist/leaflet.css";
 
 export default function ReportMap({ latitude, longitude }: any) {
+    const [MapContainer, setMapContainer] = useState<any>(null);
+    const [TileLayer, setTileLayer] = useState<any>(null);
+    const [Marker, setMarker] = useState<any>(null);
+    const [Popup, setPopup] = useState<any>(null);
+    const [icon, setIcon] = useState<any>(null);
+
+    useEffect(() => {
+        (async () => {
+            const leaflet = await import("leaflet");
+            const rl = await import("react-leaflet");
+
+            setMapContainer(() => rl.MapContainer);
+            setTileLayer(() => rl.TileLayer);
+            setMarker(() => rl.Marker);
+            setPopup(() => rl.Popup);
+
+            setIcon(
+                new leaflet.Icon({
+                    iconUrl: "https://maps.gstatic.com/mapfiles/api-3/images/spotlight-poi2.png",
+                    iconSize: [27, 43],
+                    iconAnchor: [13, 43],
+                    popupAnchor: [0, -40],
+                })
+            );
+        })();
+    }, []);
+
+    if (!MapContainer || !TileLayer || !Marker || !Popup || !icon) return null;
+
     return (
         <MapContainer
             center={[latitude, longitude]}
@@ -36,7 +40,7 @@ export default function ReportMap({ latitude, longitude }: any) {
             style={{ height: "300px", width: "100%" }}
         >
             <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
-            <Marker position={[latitude, longitude]} icon={markerIcon}>
+            <Marker position={[latitude, longitude]} icon={icon}>
                 <Popup>Lieu du signalement</Popup>
             </Marker>
         </MapContainer>
