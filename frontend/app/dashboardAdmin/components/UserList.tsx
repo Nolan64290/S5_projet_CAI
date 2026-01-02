@@ -10,7 +10,7 @@ export default function UserList({ users }: { users: User[] }) {
     <ul className="report-list">
       {users.map((s) => (
         <li key={s.id} className="report-item">
-          <Link href={`/dashboard/reports/${s.id}`}>
+          <Link href={`/dashboardAdmin/users/${s.id}`}>
             <div className="report-link">
               <strong >{s.email}</strong>
               <br />

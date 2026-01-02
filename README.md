@@ -6,9 +6,9 @@
 
 
 ## **Infos** :
-- #### Les citoyens peuvent soumettre des signalements, les regarder les détails et la map (à venir), mettre un commentaire / une question sous un report.
-- #### Les policier pourront voir tous les reports, ils pouront les filtrer, rechercher et trier. Voir les détails d'un report
-- #### Les admins auront en plus des actions de la police, la liste de tous les user, avec la possiblité de les supprimer, supprimer/consulter tous leurs reports et mettre à jour leur rôle. Ils auront aussi accès aux statistiques
+- #### Les citoyens peuvent soumettre des signalements, les regarder les détails avec l'affichage sur la map, mettre un commentaire / une question sous un report.
+- #### Les policier pourront voir tous les reports, ils pouront les filtrer, rechercher et trier. Voir les détails d'un report et répondre dans l'espace commentaires / questions
+- #### Les admins auront la liste de tous les user, avec la possiblité de les supprimer et de modifier leur rôle. Ils pourront aussi supprimer leurs reports. Ils auront aussi accès aux statistiques concernant les signalements (map affichant tous les reports avec un code couleur en fonction du status)
 
 
 ## **Organisation du backend** :
@@ -25,9 +25,14 @@
     - updateReportStatus
     - getUserReports
     - getReportByIdForPolice
+    - getUserReportsByAdmin
+    - deleteReportByAdmin
 
 - #### users.controller.ts
     - getAllUsers
+    - getUserById
+    - updateUser
+    - deleteUser
 
 ### **Routes** :
 - #### auth.route.ts
@@ -35,22 +40,31 @@
 
     - `router.post("/login", login);`
 - #### reports.route.ts
-    - `router.post("/", verifyToken, createReport);`
+    - `router.post("/", createReport);`
 
-    - `router.get("/", verifyToken, getUserReports);`
+    - `router.get("/", getUserReports);`
 
-    - `router.get("/all", verifyToken, verifyPolice, getAllReports);`
+    - `router.get("/all", verifyPolice, getAllReports);`
 
-    - `router.get("/admin/all", verifyToken, verifyAdmin, getAllReportsForAdmin);`
+    - `router.get("/admin/all", verifyAdmin, getAllReportsForAdmin);`
 
-    - `router.patch("/:id/status", verifyToken, updateReportStatus);`
+    - `router.patch("/:id/status", updateReportStatus);`
 
-    - `router.get("/:id", verifyToken, getReportById);`
+    - `router.get("/:id", getReportById);`
 
-    - `router.get("/police/:id", verifyToken, verifyPolice, getReportByIdForPolice);`
+    - `router.get("/police/:id", verifyPolice, getReportByIdForPolice);`
+
+    - `router.delete("/:reportId", verifyAdmin, deleteReportByAdmin);`
+    
+    - `router.get("/admin/:id", verifyAdmin, getUserReportsByAdmin);`
 - #### users.route.ts
-    - `router.get("/", verifyToken, verifyAdmin, getAllUsers);`
+    - `router.get("/", getAllUsers);`
 
+    - `router.get("/:id", getUserById);`
+
+    - `router.put("/:id", updateUser);`
+
+    - `router.delete("/:id", deleteUser);`
 ### **Middleware** :
 - #### auth.middleware.ts
     - verifyToken
