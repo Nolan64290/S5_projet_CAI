@@ -1,6 +1,6 @@
 # Projet CAI
 ## **Prochaine étape** :
-- #### Mettre en place la partie commentaire sur les slugs reports. Les commentaires doivent être stockés dans la base de donnée. Il faudra surement faire une route qui récupère les commentaires d'un report pour les afficher sous celui-ci.
+- #### Essayer de résoudre le bug d'affichage lors de l'envoi d'un commentaire
 - #### Ajouter la possibilité de trier et filtrer les reports sur le dashboardPolice
 - #### Ajouter une barre de recherche pour le MapPicker pour trouver plus facilement un lieu
 - #### Mettre à jour le détail des reports des policiers pour qu'ils puissent mettre à jour le status du report
@@ -36,12 +36,18 @@
     - updateUser
     - deleteUser
 
+- #### comments.controller.ts
+    - createComment
+    - getCommentsByReport
+
 ### **Routes** :
 - #### auth.route.ts
     - `router.post("/register", register);`
 
     - `router.post("/login", login);`
 - #### reports.route.ts
+    - `router.use(verifyToken);`
+
     - `router.post("/", createReport);`
 
     - `router.get("/", getUserReports);`
@@ -60,6 +66,8 @@
     
     - `router.get("/admin/:id", verifyAdmin, getUserReportsByAdmin);`
 - #### users.route.ts
+    - `router.use(verifyToken, verifyAdmin)`
+
     - `router.get("/", getAllUsers);`
 
     - `router.get("/:id", getUserById);`
@@ -67,6 +75,14 @@
     - `router.put("/:id", updateUser);`
 
     - `router.delete("/:id", deleteUser);`
+
+- #### comments.route.ts
+    - `router.use(verifyToken);`
+
+    - `router.post("/", createComment);`
+
+    - `router.get("/:reportId", getCommentsByReport);`
+
 ### **Middleware** :
 - #### auth.middleware.ts
     - verifyToken
