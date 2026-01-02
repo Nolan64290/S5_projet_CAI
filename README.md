@@ -3,6 +3,8 @@
 - #### Mettre en place la partie commentaire sur les slugs reports. Les commentaires doivent être stockés dans la base de donnée. Il faudra surement faire une route qui récupère les commentaires d'un report pour les afficher sous celui-ci.
 - #### Ajouter la possibilité de trier et filtrer les reports sur le dashboardPolice
 - #### Ajouter une barre de recherche pour le MapPicker pour trouver plus facilement un lieu
+- #### Mettre à jour le détail des reports des policiers pour qu'ils puissent mettre à jour le status du report
+- #### Ajouter des stats suplémentaire sur le dashboard admin (tendances, taux de criminalité, génération de rapports, etc...)
 
 
 ## **Infos** :
