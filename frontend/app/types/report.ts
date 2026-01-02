@@ -5,7 +5,7 @@ export interface Report {
     type: string;
     description: string;
     status: ReportStatus;
-    incident_date?: string;
+    incident_date: string;
     user_email?: string;
     latitude?: number;
     longitude?: number;

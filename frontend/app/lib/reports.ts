@@ -77,3 +77,48 @@ export async function fetchAllReports(token: string): Promise<Report[]> {
   const data = await res.json();
   return data.reports;
 }
+
+// Fetch les reports d'un utilisateur (admin) :
+export async function fetchUserReportsByAdmin(userId: string, token: string): Promise<Report[]> {
+  const res = await fetch(`http://localhost:5000/api/reports/admin/${userId}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  if (!res.ok) {
+    console.error(await res.text());
+    throw new Error("Erreur lors du chargement des reports de l'utilisateur");
+  }
+
+  const data = await res.json();
+  return data.reports || [];
+}
+
+// Supprimer un report (admin) :
+export async function deleteReportByAdmin(reportId: number, token: string) {
+  const res = await fetch(`http://localhost:5000/api/reports/${reportId}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!res.ok) throw new Error("Erreur suppression report");
+}
+
+// Mettre à jour le rôle d’un utilisateur (admin) :
+export async function updateUserRoleByAdmin(userId: string, role: string, token: string) {
+  const res = await fetch(`http://localhost:5000/api/users/${userId}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ role }),
+  });
+  if (!res.ok) throw new Error("Erreur update role");
+  const data = await res.json();
+  return data.user;
+}
+
+// Supprimer un utilisateur (admin) :
+export async function deleteUserByAdmin(userId: string, token: string) {
+  const res = await fetch(`http://localhost:5000/api/users/${userId}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!res.ok) throw new Error("Erreur suppression user");
+}
