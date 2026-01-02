@@ -154,3 +154,32 @@ export const getReportByIdForPolice = async (req: AuthRequest, res: Response) =>
     return res.status(500).json({ error: "Erreur serveur" });
   }
 };
+
+// Récupérer tous les reports d'un utilisateur par l'admin
+export const getUserReportsByAdmin = async (req: AuthRequest, res: Response) => {
+  const { id } = req.params;
+  try {
+    const result = await db.query(
+      "SELECT * FROM reports WHERE user_id = $1 ORDER BY incident_date DESC",
+      [id]
+    );
+
+    return res.status(200).json({ reports: result.rows });
+  } catch (err) {
+    console.error("Erreur getUserReportsByAdmin:", err);
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
+// Supprimer un report par l'admin
+export const deleteReportByAdmin = async (req: AuthRequest, res: Response) => {
+  try {
+    const { reportId } = req.params;
+    const query = `DELETE FROM reports WHERE id = $1`;
+    await db.query(query, [reportId]);
+    return res.json({ success: true });
+  } catch (error) {
+    console.error("Erreur deleteReportByAdmin:", error);
+    return res.status(500).json({ error: "Erreur serveur" });
+  }
+};
