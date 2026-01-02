@@ -1,8 +1,9 @@
 "use client";
 
-import { use, useEffect, useState } from "react";
+import { use } from "react";
 import dynamic from "next/dynamic";
 import BackButton from "../../../components/BackButton";
+import { usePoliceReportDetail } from "@/app/hooks/usePoliceReportDetail";
 
 // Import dynamique de la carte
 const ReportMap = dynamic(() => import("../../../components/ReportMap"), {
@@ -11,20 +12,7 @@ const ReportMap = dynamic(() => import("../../../components/ReportMap"), {
 
 export default function ReportDetail({ params }: { params: Promise<{ id: string }> }) {
     const { id } = use(params);
-    const [report, setReport] = useState<any>(null);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        const token = localStorage.getItem("token");
-        fetch(`http://localhost:5000/api/reports/police/${id}`, {
-            headers: { Authorization: `Bearer ${token}` }
-        })
-            .then((res) => res.json())
-            .then((data) => {
-                setReport(data.report);
-                setLoading(false);
-            });
-    }, [id]);
+    const { report, loading } = usePoliceReportDetail(id);
 
     if (loading) return <p>Chargement...</p>;
     if (!report) return <p>Introuvable</p>;
