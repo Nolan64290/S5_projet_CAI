@@ -1,0 +1,118 @@
+.chat-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 450px;
+    background: #f4f6f8;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.chat-header {
+    padding: 14px 18px;
+    font-weight: 600;
+    background: white;
+    border-bottom: 1px solid #ddd;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Message global */
+.chat-message {
+    display: flex;
+    max-width: 75%;
+}
+
+/* Alignement */
+.chat-message.me {
+    align-self: flex-end;
+    justify-content: flex-end;
+}
+
+.chat-message.other {
+    align-self: flex-start;
+}
+
+/* Bulle */
+.chat-bubble {
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    word-break: break-word;
+    position: relative;
+}
+
+/* Couleurs */
+.chat-message.me .chat-bubble {
+    background: #2563eb;
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.chat-message.other .chat-bubble {
+    background: #e5e7eb;
+    color: #111;
+    border-bottom-left-radius: 4px;
+}
+
+/* Auteur */
+.chat-author {
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    opacity: 0.75;
+}
+
+/* Heure */
+.chat-time {
+    display: block;
+    font-size: 0.65rem;
+    margin-top: 6px;
+    text-align: right;
+    opacity: 0.6;
+}
+
+/* Input zone */
+.chat-input {
+    display: flex;
+    padding: 12px;
+    gap: 10px;
+    background: white;
+    border-top: 1px solid #ddd;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.chat-input input:focus {
+    border-color: #2563eb;
+}
+
+.chat-input button {
+    background: #22c55e;
+    border: none;
+    color: white;
+    padding: 0 18px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.chat-input button:hover {
+    background: #16a34a;
+}

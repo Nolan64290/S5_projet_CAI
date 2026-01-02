@@ -4,6 +4,8 @@ import { use } from "react";
 import dynamic from "next/dynamic";
 import BackButton from "@/app/components/BackButton";
 import { useReportDetail } from "@/app/hooks/useReportDetail";
+import CommentSection from "@/app/components/CommentSection";
+import { useAuth } from "@/app/hooks/useAuth";
 
 // Import dynamique de la carte
 const ReportMap = dynamic(() => import("@/app/components/ReportMap"), {
@@ -13,6 +15,7 @@ const ReportMap = dynamic(() => import("@/app/components/ReportMap"), {
 export default function ReportDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const { report, loading } = useReportDetail(id);
+  const { token, user } = useAuth();
 
   if (loading) return <p>Chargement...</p>;
   if (!report) return <p>Introuvable</p>;
@@ -33,6 +36,13 @@ export default function ReportDetail({ params }: { params: Promise<{ id: string 
       )}
 
       <BackButton />
+      {token && user && (
+        <CommentSection
+          reportId={id}
+          token={token}
+          currentUserEmail={user.email}
+        />
+      )}
     </div>
   );
 }
