@@ -7,7 +7,7 @@ import LogoutButton from "../components/LogoutButton";
 import { useDashboardReports } from "../hooks/useDashboardReports";
 
 export default function Dashboard() {
-  const {token, reports, loading, reload } = useDashboardReports();
+  const { token, reports, loading, reload } = useDashboardReports();
 
   return (
     <>
