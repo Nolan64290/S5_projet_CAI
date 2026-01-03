@@ -2,6 +2,7 @@ import { Request, Response } from "express";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { db } from "../config/db";
+import { sendEmail } from "../services/email.service";
 
 export const register = async (req: Request, res: Response) => {
     // Récupération de l'email et du password dans le body de la requête
@@ -19,6 +20,21 @@ export const register = async (req: Request, res: Response) => {
     `;
         // Ajout dans la BDD du nouvel user
         const result = await db.query(query, [email, hashedPassword]);
+        const user = result.rows[0];
+
+        // Envoi du mail 
+        try {
+            await sendEmail(
+                "nolan.casteran@etud.univ-pau.fr",
+                `ADMIN - Nouvel utilisateur crée`,
+                `
+                    <h2>Nouvel utilisateur a été créé</h2>
+                    <p><strong>Email :</strong> ${user.email}</p>
+                `
+            );
+        } catch (mailError) {
+            console.error("Erreur envoi mail création report :", mailError);
+        }
 
         // Envoie de la réponse
         return res.status(201).json({

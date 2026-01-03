@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { db } from "../config/db";
+import { sendEmail } from "../services/email.service";
 
 // Interface de la requête
 interface AuthRequest extends Request {
@@ -20,6 +21,27 @@ export const createReport = async (req: AuthRequest, res: Response) => {
     const values = [req.user.id, type, description, location, incident_date, latitude, longitude];
 
     const result = await db.query(query, values);
+    const report = result.rows[0];
+
+    // Envoi du mail 
+    try {
+      await sendEmail(
+        "nolan.casteran@etud.univ-pau.fr",
+        `POLICE - Nouveau signalement crée`,
+        `
+          <h2>Nouveau signalement créé</h2>
+
+          <p><strong>Objet :</strong> ${report.type}</p>
+          <p><strong>Description :</strong> ${report.description}</p>
+          <p><strong>Lieu :</strong> ${report.location}</p>
+          <p><strong>Date :</strong> ${new Date(report.incident_date).toLocaleString()}</p>
+
+          <p>Signalement créé par : ${req.user.email}</p>
+        `
+      );
+    } catch (mailError) {
+      console.error("Erreur envoi mail création report :", mailError);
+    }
 
     return res.status(201).json({
       message: "Signalement créé",
@@ -51,21 +73,53 @@ export const updateReportStatus = async (req: AuthRequest, res: Response) => {
   const { id } = req.params;
   const { status } = req.body;
   try {
-    const query = `
+    const reportQuery = `
+      SELECT r.status, u.email
+      FROM reports r
+      JOIN users u ON r.user_id = u.id
+      WHERE r.id = $1
+    `;
+    const reportResult = await db.query(reportQuery, [id]);
+
+    if (reportResult.rows.length === 0) {
+      return res.status(404).json({ error: "Signalement introuvable" });
+    }
+
+    const oldStatus = reportResult.rows[0].status;
+    const userEmail = reportResult.rows[0].email;
+
+    // Mise à jour du status :
+    const updateQuery = `
       UPDATE reports
       SET status = $1
       WHERE id = $2
       RETURNING *
     `;
-    const result = await db.query(query, [status, id]);
+    const updateResult = await db.query(updateQuery, [status, id]);
+    const updatedReport = updateResult.rows[0];
 
-    if (result.rows.length === 0) {
-      return res.status(404).json({ error: "Signalement introuvable" });
+    // Envoi du mail si le status à changé :
+    if (oldStatus !== status) {
+      await sendEmail(
+        "nolan.casteran@etud.univ-pau.fr",
+        `CITOYEN - Mise à jour d'un signalement`,
+        `
+          <p>Bonjour,</p>
+          <p>Le statut de votre signalement a été mis à jour.</p>
+          <p>
+            <strong>Utilisateur :</strong> ${userEmail}<br/>
+            <strong>Objet du signalement :</strong> ${updatedReport.type}<br/>
+            <strong>Ancien statut :</strong> ${oldStatus}<br/>
+            <strong>Nouveau statut :</strong> ${status}
+          </p>
+          <p>Merci pour votre contribution.</p>
+        `
+      );
     }
 
     return res.json({
       message: "Statut mis à jour",
-      report: result.rows[0],
+      report: updatedReport,
     });
   } catch (error) {
     console.error(error);
