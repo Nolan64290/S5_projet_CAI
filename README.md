@@ -3,7 +3,7 @@
 - #### Essayer de résoudre le bug d'affichage lors de l'envoi d'un commentaire
 - #### Ajouter la possibilité de trier et filtrer les reports sur le dashboardPolice
 - #### Ajouter une barre de recherche pour le MapPicker pour trouver plus facilement un lieu
-- #### Mettre à jour le détail des reports des policiers pour qu'ils puissent mettre à jour le status du report
+- #### Ajouter le système de notification
 - #### Ajouter des stats suplémentaire sur le dashboard admin (tendances, taux de criminalité, génération de rapports, etc...)
 
 
