@@ -122,3 +122,22 @@ export async function deleteUserByAdmin(userId: string, token: string) {
   });
   if (!res.ok) throw new Error("Erreur suppression user");
 }
+
+// Modifier le status d'un report (police) :
+export async function updateReportStatus(reportId: string, status: string, token: string | null) {
+  const res = await fetch(`http://localhost:5000/api/reports/${reportId}/status`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ status }),
+  });
+
+  if (!res.ok) {
+    const error = await res.json();
+    throw new Error(error.error || "Erreur mise à jour status");
+  }
+
+  return res.json();
+}
