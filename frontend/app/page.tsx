@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import "./globals.css";
+import AnonymousReportForm from "./components/AnonymousReportForm";
 
 
 export default function Home() {
@@ -102,53 +103,49 @@ export default function Home() {
 
 
   return (
-    <div className="auth-container">
-      <h1>{isLogin ? "Connexion" : "Inscription"}</h1>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-          style={{ width: "100%", marginBottom: "10px", padding: "8px" }}
-        />
-        <input
-          type="password"
-          placeholder="Mot de passe"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-          style={{ width: "100%", marginBottom: "10px", padding: "8px" }}
-        />
-        <button type="submit" className="toggle-link" >
-          {isLogin ? "Se connecter" : "S'inscrire"}
-        </button>
-      </form>
+    <div className="accueil">
+      <div className="auth-container">
+        <h1>{isLogin ? "Connexion" : "Inscription"}</h1>
+        <form onSubmit={handleSubmit}>
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+            style={{ width: "100%", marginBottom: "10px", padding: "8px" }}
+          />
+          <input
+            type="password"
+            placeholder="Mot de passe"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+            style={{ width: "100%", marginBottom: "10px", padding: "8px" }}
+          />
+          <button type="submit" className="toggle-link" >
+            {isLogin ? "Se connecter" : "S'inscrire"}
+          </button>
+        </form>
 
-      <p style={{ marginTop: "10px" }}>
-        {isLogin ? "Pas de compte ?" : "Déjà un compte ?"}{" "}
-        <button
-          onClick={() => {
-            setIsLogin(!isLogin);
-            setMessage("");
-          }}
-        >
-          {isLogin ? "S'inscrire" : "Se connecter"}
-        </button>
-      </p>
+        <p style={{ marginTop: "10px" }}>
+          {isLogin ? "Pas de compte ?" : "Déjà un compte ?"}{" "}
+          <button
+            className="submit-button"
+            onClick={() => {
+              setIsLogin(!isLogin);
+              setMessage("");
+            }}
+          >
+            {isLogin ? "S'inscrire" : "Se connecter"}
+          </button>
+        </p>
 
-      <p style={{ marginTop: "20px", textAlign: "center" }}>
-        Ou{" "}
-        <button
-          className="anon-link"
-          onClick={handleAnonymous}
-        >
-          signaler anonymement
-        </button>
-      </p>
-
-      {message && <p className="error-message" >{message}</p>}
+        {message && <p className="error-message" >{message}</p>}
+      </div>
+      <div className="auth-container">
+        <AnonymousReportForm />
+      </div>
     </div>
   );
 }
