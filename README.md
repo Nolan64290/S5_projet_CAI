@@ -3,7 +3,7 @@
 - #### Essayer de résoudre le bug d'affichage lors de l'envoi d'un commentaire
 - #### Ajouter la possibilité de trier et filtrer les reports sur le dashboardPolice
 - #### Ajouter une barre de recherche pour le MapPicker pour trouver plus facilement un lieu
-- #### Ajouter des stats suplémentaire sur le dashboard admin (tendances, taux de criminalité, génération de rapports, etc...)
+- #### Refaire le css du site
 
 
 ## **Infos** :
@@ -38,6 +38,11 @@
 - #### comments.controller.ts
     - createComment
     - getCommentsByReport
+
+- #### stats.controller.ts
+    - getStatsOverview
+    - getReportsByDay
+    - getReportsByType
 
 ### **Routes** :
 - #### auth.route.ts
@@ -81,6 +86,15 @@
     - `router.post("/", createComment);`
 
     - `router.get("/:reportId", getCommentsByReport);`
+
+- #### stats.route.ts
+    - `router.use(verifyToken, verifyAdmin);`
+    
+    - `router.get("/overview", getStatsOverview);`
+    
+    - `router.get("/by-day", getReportsByDay);`
+    
+    - `router.get("/by-type", getReportsByType);`
 
 ### **Middleware** :
 - #### auth.middleware.ts
