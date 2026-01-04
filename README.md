@@ -1,7 +1,6 @@
 # Projet CAI
 ## **Prochaine étape** :
 - #### Essayer de résoudre le bug d'affichage lors de l'envoi d'un commentaire
-- #### Ajouter la possibilité de trier et filtrer les reports sur le dashboardPolice
 - #### Ajouter une barre de recherche pour le MapPicker pour trouver plus facilement un lieu
 - #### Refaire le css du site
 

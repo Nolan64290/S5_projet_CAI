@@ -251,3 +251,38 @@ body {
   height: 300px;
   width: 100%;
 }
+
+
+/* ------------------------------ */
+/*         Sort & Filter          */
+/* ------------------------------ */
+
+.sort-bar button {
+  background-color: #f5f5f5;
+}
+
+.dashboard-wrapper {
+  max-width: 900px;
+  margin: auto;
+}
+
+.filters {
+  margin-top: 3%;
+}
+
+.filters,
+.sort-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.filters select,
+.filters input,
+.sort-bar select,
+.sort-bar button {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
