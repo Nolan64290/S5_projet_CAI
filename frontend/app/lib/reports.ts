@@ -62,6 +62,22 @@ export async function createReport(token: string, data: any) {
   }
 }
 
+// CreateAnonymousReport :
+export async function createAnonymousReport(data: any) {
+  const res = await fetch("http://localhost:5000/api/reports/anonymous", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(data)
+  });
+
+  if (!res.ok) {
+    throw new Error("Erreur création signalement anonyme");
+  }
+  return res.json();
+}
+
 // Fetch AllReports :
 export async function fetchAllReports(token: string): Promise<Report[]> {
   const res = await fetch("http://localhost:5000/api/reports/all", {

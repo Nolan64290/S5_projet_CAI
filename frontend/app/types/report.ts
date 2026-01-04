@@ -9,4 +9,5 @@ export interface Report {
     user_email?: string;
     latitude?: number;
     longitude?: number;
+    is_anonymous?: boolean;
 }
