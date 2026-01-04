@@ -1,8 +1,10 @@
 import { Router } from "express";
 import { verifyToken, verifyAdmin, verifyPolice } from "../middleware/auth.middleware";
-import { createReport, getUserReports, updateReportStatus, getReportById, getAllReports, getReportByIdForPolice, getAllReportsForAdmin, deleteReportByAdmin, getUserReportsByAdmin } from "../controllers/reports.controller";
+import { createReport, createAnonymousReport, getUserReports, updateReportStatus, getReportById, getAllReports, getReportByIdForPolice, getAllReportsForAdmin, deleteReportByAdmin, getUserReportsByAdmin } from "../controllers/reports.controller";
 
 const router = Router();
+
+router.post("/anonymous", createAnonymousReport);
 
 router.use(verifyToken);
 
@@ -17,4 +19,3 @@ router.delete("/:reportId", verifyAdmin, deleteReportByAdmin);
 router.get("/admin/:id", verifyAdmin, getUserReportsByAdmin);
 
 export default router;
-

@@ -53,6 +53,61 @@ export const createReport = async (req: AuthRequest, res: Response) => {
   }
 };
 
+// Créer un nouveau signalement anonyme
+export const createAnonymousReport = async (req: Request, res: Response) => {
+  const { type, description, location, incident_date, latitude, longitude } = req.body;
+
+  try {
+    const query = `
+      INSERT INTO reports (
+        user_id,
+        type,
+        description,
+        location,
+        incident_date,
+        latitude,
+        longitude,
+        is_anonymous
+      )
+      VALUES (NULL, $1, $2, $3, $4, $5, $6, true)
+      RETURNING *
+    `;
+
+    const values = [type, description, location, incident_date, latitude, longitude,];
+
+    const result = await db.query(query, values);
+    const report = result.rows[0];
+
+    // Envoi du mail 
+    try {
+      await sendEmail(
+        "nolan.casteran@etud.univ-pau.fr",
+        `POLICE - Nouveau signalement crée (anonyme)`,
+        `
+          <h2>Nouveau signalement créé</h2>
+        
+          <p><strong>Objet :</strong> ${report.type}</p>
+          <p><strong>Description :</strong> ${report.description}</p>
+          <p><strong>Lieu :</strong> ${report.location}</p>
+          <p><strong>Date :</strong> ${new Date(report.incident_date).toLocaleString()}</p>
+
+          <p>Signalement anonyme.</p>
+        `
+      );
+    } catch (mailError) {
+      console.error("Erreur envoi mail création report :", mailError);
+    }
+
+    return res.status(201).json({
+      message: "Signalement anonyme créé",
+      report: result.rows[0],
+    });
+  } catch (error) {
+    console.error("Erreur report anonyme:", error);
+    return res.status(500).json({ error: "Erreur serveur" });
+  }
+};
+
 // Récupérer tous les signalements de l'utilisateur connecté
 export const getUserReports = async (req: AuthRequest, res: Response) => {
   if (!req.user) return res.status(401).json({ error: "Utilisateur non identifié" });
@@ -159,7 +214,7 @@ export const getAllReports = async (req: AuthRequest, res: Response) => {
       r.*,
       u.email AS user_email
       FROM reports r
-      JOIN users u ON r.user_id = u.id
+      LEFT JOIN users u ON r.user_id = u.id
       ORDER BY r.incident_date DESC
     `;
     const result = await db.query(query);
@@ -193,7 +248,7 @@ export const getReportByIdForPolice = async (req: AuthRequest, res: Response) =>
     const query = `
       SELECT r.*, u.email AS user_email
       FROM reports r
-      JOIN users u ON r.user_id = u.id
+      LEFT JOIN users u ON r.user_id = u.id
       WHERE r.id = $1
     `;
     const result = await db.query(query, [id]);
