@@ -20,6 +20,7 @@
 
 - #### reports.controller.ts
     - createReport
+    - createAnonymousReport
     - getAllReports
     - getAllReportsForAdmin
     - getReportById
@@ -50,6 +51,8 @@
 
     - `router.post("/login", login);`
 - #### reports.route.ts
+    - `router.post("/anonymous", createAnonymousReport);`
+
     - `router.use(verifyToken);`
 
     - `router.post("/", createReport);`
