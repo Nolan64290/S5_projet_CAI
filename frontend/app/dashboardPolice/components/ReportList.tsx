@@ -12,7 +12,12 @@ export default function ReportList({ reports }: { reports: Report[] }) {
                 <li key={s.id} className="report-item">
                     <Link href={`/dashboardPolice/reports/${s.id}`}>
                         <div className="report-link">
-                            <small>Envoyé par : {s.user_email}</small>
+                            <small>
+                                <span>Signalé par :</span>{" "}
+                                {s.is_anonymous
+                                    ? "Anonyme"
+                                    : s.user_email}
+                            </small>
                             <br />
                             <strong >{s.type}</strong>
                             <br />
