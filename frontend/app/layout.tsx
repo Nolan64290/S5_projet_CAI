@@ -3,6 +3,9 @@ import "./globals.css";
 export const metadata = {
   title: "Application de signalement",
   description: "Signaler vos infractions facilement",
+  icons: {
+    icon: "logo.svg"
+  },
 };
 
 export default function RootLayout({
