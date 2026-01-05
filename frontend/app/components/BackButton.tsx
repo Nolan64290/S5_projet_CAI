@@ -6,11 +6,9 @@ export default function LogoutButton() {
     const router = useRouter();
 
     return (
-        <div className="logout-container">
-            <button onClick={() => router.back()} className="submit-button"
-            >
-                Retour
-            </button>
-        </div>
+        <button onClick={() => router.back()} className="back-button"
+        >
+            Retour
+        </button>
     );
 }

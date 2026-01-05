@@ -25,7 +25,7 @@ export default function ReportStatusEditor({ status, onUpdate }: Props) {
             {editMode ? (
                 <>
                     <select
-                        className="submit-button"
+                        className="submit-button2"
                         value={newStatus}
                         onChange={(e) => setNewStatus(e.target.value as ReportStatus)}
                     >
@@ -35,14 +35,14 @@ export default function ReportStatusEditor({ status, onUpdate }: Props) {
                     </select>
 
                     <button
-                        className="submit-button ml-2"
+                        className="submit-button2"
                         onClick={handleSave}
                     >
                         💾 Sauvegarder
                     </button>
 
                     <button
-                        className="submit-button ml-2"
+                        className="submit-button2"
                         onClick={() => {
                             setNewStatus(status);
                             setEditMode(false);
@@ -54,10 +54,10 @@ export default function ReportStatusEditor({ status, onUpdate }: Props) {
             ) : (
                 <>
                     <p>
-                        <strong>Status :</strong> {status}
+                        <strong>Status :</strong> <span className={status}>{status}</span>
                     </p>
                     <button
-                        className="submit-button mt-2"
+                        className="submit-button"
                         onClick={() => setEditMode(true)}
                     >
                         ✏️ Modifier le status

@@ -16,7 +16,7 @@ export default function UserList({ users }: { users: User[] }) {
               <br />
               <span>{new Date(s.created_at || "").toLocaleDateString()}</span>
               <br />
-              <em>Role : {s.role}</em>
+              <em>Role : <span className={s.role}>{s.role}</span></em>
             </div>
           </Link>
         </li>

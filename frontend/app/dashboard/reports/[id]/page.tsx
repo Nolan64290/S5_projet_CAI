@@ -21,28 +21,41 @@ export default function ReportDetail({ params }: { params: Promise<{ id: string 
   if (!report) return <p>Introuvable</p>;
 
   return (
-    <div className="card">
-      <h1>{report.type}</h1>
-      <p><strong>Description :</strong> {report.description}</p>
-      <p><strong>Lieu :</strong> {report.location}</p>
-      <p><strong>Date :</strong> {new Date(report.incident_date).toLocaleString()}</p>
-      <p><strong>Status :</strong> {report.status}</p>
+    <>
+      <div className="contentReport">
+        <h1>Signalement :</h1>
+        <div className="infoReport">
+          <div className="card">
+            <h1>{report.type}</h1><br />
+            <p>&nbsp;&nbsp;&nbsp;&nbsp;<strong>Description :</strong> {report.description}</p>
+            <p>&nbsp;&nbsp;&nbsp;&nbsp;<strong>Lieu :</strong> {report.location}</p>
+            <p>&nbsp;&nbsp;&nbsp;&nbsp;<strong>Date :</strong> {new Date(report.incident_date).toLocaleString()}</p>
+            <p>&nbsp;&nbsp;&nbsp;&nbsp;<strong>Status :</strong> <span className={report.status}>{report.status}</span></p>
 
-      {report.latitude && report.longitude && (
-        <ReportMap
-          latitude={report.latitude}
-          longitude={report.longitude}
-        />
-      )}
+          </div>
+          <div className="card">
+            <h2>Lieu du signalement</h2>
+            {report.latitude && report.longitude && (
+              <ReportMap
+                latitude={report.latitude}
+                longitude={report.longitude}
+              />
+            )}
+          </div>
 
+        </div>
+        <div className="card chat">
+          {token && user && (
+            <CommentSection
+              reportId={id}
+              token={token}
+              currentUserEmail={user.email}
+            />
+          )}
+        </div>
+      </div>
       <BackButton />
-      {token && user && (
-        <CommentSection
-          reportId={id}
-          token={token}
-          currentUserEmail={user.email}
-        />
-      )}
-    </div>
+
+    </>
   );
 }

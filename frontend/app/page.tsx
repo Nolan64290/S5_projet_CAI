@@ -3,6 +3,7 @@
 import { useState } from "react";
 import "./globals.css";
 import AnonymousReportForm from "./components/AnonymousReportForm";
+import Image from "next/image";
 
 
 export default function Home() {
@@ -69,29 +70,6 @@ export default function Home() {
     }
   };
 
-  // Fonction HandleSubmit pour l'utilisateur anonyme :
-  const handleAnonymous = async () => {
-    try {
-      const res = await fetch("http://localhost:5000/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: "anonyme@mail.com",
-          password: "anonyme",
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.token) {
-        setMessage("Impossible de se connecter comme anonyme");
-        return;
-      }
-      localStorage.setItem("token", data.token);
-      window.location.href = "/dashboardAno";
-    } catch (err) {
-      setMessage("Erreur serveur");
-    }
-  };
-
   // Décodage du token pour récupérer le rôle
   function parseJwt(token: string) {
     try {
@@ -101,50 +79,84 @@ export default function Home() {
     }
   };
 
-
   return (
     <div className="accueil">
-      <div className="auth-container">
-        <h1>{isLogin ? "Connexion" : "Inscription"}</h1>
-        <form onSubmit={handleSubmit}>
-          <input
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            style={{ width: "100%", marginBottom: "10px", padding: "8px" }}
-          />
-          <input
-            type="password"
-            placeholder="Mot de passe"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            style={{ width: "100%", marginBottom: "10px", padding: "8px" }}
-          />
-          <button type="submit" className="toggle-link" >
-            {isLogin ? "Se connecter" : "S'inscrire"}
-          </button>
-        </form>
 
-        <p style={{ marginTop: "10px" }}>
-          {isLogin ? "Pas de compte ?" : "Déjà un compte ?"}{" "}
-          <button
-            className="submit-button"
-            onClick={() => {
-              setIsLogin(!isLogin);
-              setMessage("");
-            }}
-          >
-            {isLogin ? "S'inscrire" : "Se connecter"}
-          </button>
-        </p>
+      <Image src="logo.svg" alt="Logo du site" width={130} height={130} />
 
-        {message && <p className="error-message" >{message}</p>}
+      <div className="containIntro">
+        <div className="intro">
+          <h1>Plateforme de signalement citoyen</h1>
+          <p>
+            Signalez facilement un incident à proximité ou suivez l’avancement
+            de vos signalements en toute sécurité.
+          </p>
+
+          <div className="intro-features">
+            <div>🕵️‍♂️ Anonymat garanti</div>
+            <div>📍 Localisation précise</div>
+            <div>👮 Réponses des forces de l’ordre</div>
+          </div>
+        </div>
+
       </div>
-      <div className="auth-container">
-        <AnonymousReportForm />
+
+      <div className="formulaires">
+
+        <div className="auth-container">
+          <h1>{isLogin ? "Connexion" : "Inscription"}</h1>
+          <form onSubmit={handleSubmit}>
+            <input
+              type="email"
+              placeholder="Email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              style={{ width: "100%", marginBottom: "10px", padding: "8px" }}
+            />
+            <input
+              type="password"
+              placeholder="Mot de passe"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              style={{ width: "100%", marginBottom: "10px", padding: "8px" }}
+            />
+            <button type="submit" className="toggle-link" >
+              {isLogin ? "Se connecter" : "S'inscrire"}
+            </button>
+          </form>
+          <p style={{ marginTop: "10px" }}>
+            {isLogin ? "Pas de compte ?" : "Déjà un compte ?"}{" "}
+            <button
+              className="submit-button"
+              onClick={() => {
+                setIsLogin(!isLogin);
+                setMessage("");
+              }}
+            >
+              {isLogin ? "S'inscrire" : "Se connecter"}
+            </button>
+          </p>
+          {message && (
+            <p
+              className={
+                message === "Erreur serveur" || message === "Erreur"
+                  ? "error-message"
+                  : "message"
+              }
+            >
+              {message}
+            </p>
+          )}
+        </div>
+
+        <hr className="trait" />
+
+        <div className="auth-container">
+          <AnonymousReportForm />
+        </div>
+
       </div>
     </div>
   );

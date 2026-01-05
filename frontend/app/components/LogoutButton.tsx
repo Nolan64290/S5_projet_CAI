@@ -11,10 +11,8 @@ export default function LogoutButton() {
   };
 
   return (
-    <div className="logout-container">
       <button onClick={handleLogout} className="logout-button">
         Déconnexion
       </button>
-    </div>
   );
 }

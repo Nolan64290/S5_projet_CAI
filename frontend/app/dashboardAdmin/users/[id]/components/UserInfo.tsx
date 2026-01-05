@@ -19,26 +19,27 @@ export default function UserInfo({ user, onUpdate, onDelete }: Props) {
     };
 
     return (
-        <div className="card mb-4">
-            <h2 className="text-xl font-bold">{user.email}</h2>
-            <strong><p>Id de l'utilisateur : {user.id}</p></strong>
-            <p>Créé le : {new Date(user.created_at).toLocaleDateString()}</p>
+        <div className="card">
+            <h1 style={{ marginBottom: "2%" }}>{user.email}</h1>
+            <strong><p className="I">Id de l'utilisateur : {user.id}</p></strong>
+            <p className="I">Créé le : {new Date(user.created_at).toLocaleDateString()}</p>
 
             {editMode ? (
                 <>
-                    <select className="submit-button" value={newRole} onChange={(e) => setNewRole(e.target.value)}>
+                    <select className="submit-button2" value={newRole} onChange={(e) => setNewRole(e.target.value)}>
                         <option value="user">User</option>
                         <option value="admin">Admin</option>
                         <option value="police">Police</option>
                     </select>
-                    <button className="btn ml-2 submit-button" onClick={handleSave}>💾 Sauvegarder</button>
-                    <button className="btn ml-2 submit-button" onClick={() => setEditMode(false)}>❌ Annuler</button>
+                    <button className="submit-button2" onClick={handleSave}>💾 Sauvegarder</button>
+                    <button className="submit-button2" onClick={() => setEditMode(false)}>❌ Annuler</button>
                 </>
             ) : (
                 <>
-                    <p>Rôle : {user.role}</p>
-                    <button className="btn mr-2 submit-button" onClick={() => setEditMode(true)}>✏️ Edit</button>
-                    <button className="btn-danger submit-button" onClick={onDelete}>🗑️ Supprimer utilisateur</button>
+                    <p className="I">Rôle : {user.role}</p>
+                    <br />
+                    <button className="submit-button" style={{ marginRight: "2%" }} onClick={() => setEditMode(true)}>✏️ Edit</button>
+                    <button className="submit-button" onClick={onDelete}>🗑️ Supprimer utilisateur</button>
                 </>
             )}
         </div>

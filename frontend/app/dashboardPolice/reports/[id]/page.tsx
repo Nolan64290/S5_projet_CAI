@@ -35,28 +35,41 @@ export default function ReportDetail({ params }: { params: Promise<{ id: string 
     if (!report) return <p>Introuvable</p>;
 
     return (
-        <div className="card">
-            <h1>{report.type}</h1>
-            <p><strong>Utilisateur :</strong> {report.is_anonymous
-                ? "Anonyme"
-                : report.user_email}
-            </p>
-            <p><strong>Description :</strong> {report.description}</p>
-            <p><strong>Lieu :</strong> {report.location}</p>
-            <p><strong>Date :</strong> {new Date(report.incident_date).toLocaleString()}</p>
-            <ReportStatusEditor status={report.status} onUpdate={ChangeStatus} />
+        <>
+            <div className="contentReport">
+                <h1>Signalement :</h1>
+                <div className="infoReport">
+                    <div className="card">
+                        <h1>{report.type}</h1>
+                        <p><strong>Utilisateur :</strong> {report.is_anonymous
+                            ? "Anonyme"
+                            : report.user_email}
+                        </p>
+                        <p><strong>Description :</strong> {report.description}</p>
+                        <p><strong>Lieu :</strong> {report.location}</p>
+                        <p><strong>Date :</strong> {new Date(report.incident_date).toLocaleString()}</p>
+                        <ReportStatusEditor status={report.status} onUpdate={ChangeStatus} />
+                    </div>
 
-            {report.latitude && report.longitude && (
-                <ReportMap latitude={report.latitude} longitude={report.longitude} />
-            )}
+                    <div className="card">
+                        {report.latitude && report.longitude && (
+                            <ReportMap latitude={report.latitude} longitude={report.longitude} />
+                        )}
+                    </div>
+
+                </div>
+                <div className="card chat">
+                    {token && user && (
+                        <CommentSection
+                            reportId={id}
+                            token={token}
+                            currentUserEmail={user.email}
+                        />
+                    )}
+                </div>
+
+            </div>
             <BackButton />
-            {token && user && (
-                <CommentSection
-                    reportId={id}
-                    token={token}
-                    currentUserEmail={user.email}
-                />
-            )}
-        </div>
+        </>
     );
 }

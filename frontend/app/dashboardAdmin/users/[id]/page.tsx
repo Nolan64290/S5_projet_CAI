@@ -16,8 +16,11 @@ export default function AdminUserDetail({ params }: { params: Promise<{ id: stri
     return (
         <>
             <div className="dashboard-wrapper">
-                <UserInfo user={user} onUpdate={updateUserRole} onDelete={deleteUser} />
-                <UserReports reports={reports} onDeleteReport={deleteReport} />
+                <h1>Fiche utilisateur :</h1>
+                <div className="contentPoliceReport">
+                    <UserInfo user={user} onUpdate={updateUserRole} onDelete={deleteUser} />
+                    <UserReports reports={reports} onDeleteReport={deleteReport} />
+                </div>
             </div>
             <BackButton />
         </>

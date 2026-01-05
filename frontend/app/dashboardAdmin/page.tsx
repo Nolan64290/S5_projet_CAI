@@ -7,8 +7,8 @@ import { useAdminUsers } from "../hooks/useAdminUsers";
 import { useAuth } from "../hooks/useAuth";
 import { useStats } from "../hooks/useStats";
 import StatsOverview from "./components/StatsOverview";
-import ReportsByType from "./components/ReportByDay";
-import ReportsByTime from "./components/ReportByType";
+import ReportsByType from "./components/ReportByType";
+import ReportsByDay from "./components/ReportByDay";
 
 export default function DashboardAdmin() {
   const { token } = useAuth();
@@ -19,22 +19,28 @@ export default function DashboardAdmin() {
   if (!overview) return <p>Erreur chargement stats</p>;
 
   return (
-    <div>
+    <>
       <div className="dashboard-wrapper">
-        <h1 className="text-2xl font-bold mb-4">Dashboard Admin</h1>
+        <h1>Dashboard Admin</h1>
 
-        <div className="card">
-          {loading ? <p>Chargement des utilisateurs...</p> : <UserList users={users} />}
+        <div className="contentAdmin">
+          <div className="card">
+            <h2>Utilisateurs :</h2>
+            {loading ? <p>Chargement des utilisateurs...</p> : <UserList users={users} />}
+          </div>
+          <div className="card">
+            <h2>Statistiques</h2>
+            <AllReportsMap />
+            <div className="stats">
+              <StatsOverview data={overview} />
+              <ReportsByType data={byType} />
+              <ReportsByDay data={byDay} />
+            </div>
+          </div>
         </div>
-        <LogoutButton />
       </div>
-      <div className="card">
-        <h2>Statistiques</h2>
-        <AllReportsMap />
-        <StatsOverview data={overview} />
-        <ReportsByType data={byType} />
-        <ReportsByTime data={byDay} />
-      </div>
-    </div>
+
+      <LogoutButton />
+    </>
   );
 }

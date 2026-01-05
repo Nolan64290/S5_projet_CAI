@@ -67,64 +67,69 @@ export default function Dashboard() {
 
     return (
         <>
-            <div className="">
+            <div className="dashboard-wrapper">
                 <h1>Dashboard Police</h1>
 
-                {/* Filtres */}
-                <div className="filters">
-                    <select onChange={(e) => setStatusFilter(e.target.value)}>
-                        <option value="">Tous les statuts</option>
-                        <option value="soumis">Soumis</option>
-                        <option value="en cours">En cours</option>
-                        <option value="résolu">Résolu</option>
-                    </select>
-                    <select onChange={(e) => setTypeFilter(e.target.value)}>
-                        <option value="">Tous les types</option>
-                        {[...new Set(reports.map(r => r.type))].map(type => (
-                            <option key={type} value={type}>{type}</option>
-                        ))}
-                    </select>
-                    <input
-                        type="text"
-                        placeholder="Email utilisateur"
-                        value={emailFilter}
-                        onChange={(e) => setEmailFilter(e.target.value)}
-                    />
-                    <label>
+                <div className="contentPolice">
+
+                    {/* Filtres */}
+                    <div className="filters">
+                        <select onChange={(e) => setStatusFilter(e.target.value)}>
+                            <option value="">Tous les statuts</option>
+                            <option value="soumis">Soumis</option>
+                            <option value="en cours">En cours</option>
+                            <option value="résolu">Résolu</option>
+                        </select>
+                        <select onChange={(e) => setTypeFilter(e.target.value)}>
+                            <option value="">Tous les types</option>
+                            {[...new Set(reports.map(r => r.type))].map(type => (
+                                <option key={type} value={type}>{type}</option>
+                            ))}
+                        </select>
                         <input
-                            type="checkbox"
-                            checked={anonymousOnly}
-                            onChange={(e) => setAnonymousOnly(e.target.checked)}
+                            type="text"
+                            placeholder="Email utilisateur"
+                            value={emailFilter}
+                            onChange={(e) => setEmailFilter(e.target.value)}
                         />
-                        Anonyme
-                    </label>
-                    <input
-                        type="date"
-                        value={dateFrom}
-                        onChange={(e) => setDateFrom(e.target.value)}
-                    />
-                    <input
-                        type="date"
-                        value={dateTo}
-                        onChange={(e) => setDateTo(e.target.value)}
-                    />
+                        <label>
+                            <input
+                                type="checkbox"
+                                checked={anonymousOnly}
+                                onChange={(e) => setAnonymousOnly(e.target.checked)}
+                            />
+                            Anonyme
+                        </label>
+                        <input
+                            type="date"
+                            value={dateFrom}
+                            onChange={(e) => setDateFrom(e.target.value)}
+                        />
+                        <input
+                            type="date"
+                            value={dateTo}
+                            onChange={(e) => setDateTo(e.target.value)}
+                        />
+                    </div>
+
+                    {/* Tris */}
+                    <div className="sort-bar">
+                        <select onChange={(e) => setSortBy(e.target.value as any)}>
+                            <option value="date">Date</option>
+                            <option value="status">Statut</option>
+                            <option value="type">Type</option>
+                        </select>
+                        <button onClick={() => setOrder(order === "asc" ? "desc" : "asc")}>
+                            {order === "asc" ? "⬆️" : "⬇️"}
+                        </button>
+                    </div>
+
+                    {/* Affichage des reports */}
+                    <div className="card">
+                        {loading ? (<p>Chargement des signalements...</p>) : (<ReportList reports={sortedReports} />)}
+                    </div>
+
                 </div>
-
-                {/* Tris */}
-                <div className="sort-bar">
-                    <select onChange={(e) => setSortBy(e.target.value as any)}>
-                        <option value="date">Date</option>
-                        <option value="status">Statut</option>
-                        <option value="type">Type</option>
-                    </select>
-                    <button onClick={() => setOrder(order === "asc" ? "desc" : "asc")}>
-                        {order === "asc" ? "⬆️" : "⬇️"}
-                    </button>
-                </div>
-
-                {/* Affichage des reports */}
-                {loading ? (<p>Chargement des signalements...</p>) : (<ReportList reports={sortedReports} />)}
-
             </div >
             <LogoutButton />
         </>

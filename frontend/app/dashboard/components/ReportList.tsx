@@ -16,7 +16,7 @@ export default function ReportList({ reports }: { reports: Report[] }) {
               <br />
               <span>{new Date(s.incident_date || "").toLocaleDateString()}</span>
               <br />
-              <em>Status : {s.status}</em>
+              <em>Status : <span className={s.status}>{s.status}</span></em>
             </div>
           </Link>
         </li>

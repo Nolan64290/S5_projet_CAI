@@ -4,13 +4,24 @@ interface Props {
 }
 
 export default function ReportsByDay({ data }: Props) {
+
+    // Formatage de la date :
+    const formatDate = (dateString: string) => {
+        return new Date(dateString).toLocaleDateString("fr-FR", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+        });
+    };
+
     return (
-        <div className="card">
-            <h2>Évolution des signalements</h2>
+        <div className="stats-card">
+            <h4>Signalements par jour</h4>
+            <br />
             <ul>
                 {data.map((item, index) => (
                     <li key={`${item.date}-${index}`}>
-                        {item.date} : <strong>{item.count}</strong>
+                        <strong>{formatDate(item.date)}</strong> :<br/>{item.count} signalement(s)
                     </li>
                 ))}
             </ul>

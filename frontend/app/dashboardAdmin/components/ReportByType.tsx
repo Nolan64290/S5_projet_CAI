@@ -5,8 +5,9 @@ interface Props {
 
 export default function ReportsByType({ data }: Props) {
     return (
-        <div className="card">
-            <h2>Signalements par type</h2>
+        <div className="stats-card">
+            <h4>Signalements par type</h4>
+            <br />
             <ul>
                 {data.map((item, index) => (
                     <li key={`${item.type}-${index}`}>
