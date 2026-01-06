@@ -2,13 +2,68 @@
 ## **Prochaine étape** :
 - #### Essayer de résoudre le bug d'affichage lors de l'envoi d'un commentaire
 - #### Ajouter une barre de recherche pour le MapPicker pour trouver plus facilement un lieu
-- #### Refaire le css du site
 
 
 ## **Infos** :
 - #### Les citoyens peuvent soumettre des signalements, les regarder les détails avec l'affichage sur la map, mettre un commentaire / une question sous un report.
-- #### Les policier pourront voir tous les reports, ils pouront les filtrer, rechercher et trier. Voir les détails d'un report et répondre dans l'espace commentaires / questions
-- #### Les admins auront la liste de tous les user, avec la possiblité de les supprimer et de modifier leur rôle. Ils pourront aussi supprimer leurs reports. Ils auront aussi accès aux statistiques concernant les signalements (map affichant tous les reports avec un code couleur en fonction du status)
+- #### Les policier pourront voir tous les reports, ils pourront les filtrer, rechercher et trier. Voir les détails d'un report et répondre dans l'espace commentaires / questions
+- #### Les admins auront la liste de tous les user, avec la possibilité de les supprimer et de modifier leur rôle. Ils pourront aussi supprimer leurs reports. Ils auront aussi accès aux statistiques concernant les signalements (map affichant tous les reports avec un code couleur en fonction du status)
+
+
+## **Utilisation du site** :
+#### Voici pour tester le site, des emails / passwords possédant déjà les données nécessaires.
+- ### **citoyen@mail.com** : 123456
+- ### **police@mail.com** : 123456
+- ### **admin@mail.com** : 123456
+
+
+## **Fonctionnalités implémentées** :
+- ### Authentification et inscription
+- ### Gestion des rôles (accès restreint)
+- ### Création de signalements
+- ### Création de signalements anonymes
+- ### Géolocalisation des signalements avec une carte leaflet
+- ### Un espace commentaire entre les citoyens et les policiers
+- ### Liste (avec tri et filtres) de tous les signalements pour les policiers
+- ### Modification d'un signalement par les policiers
+- ### Suppression des utilisateurs par les admins
+- ### Modification du rôle des utilisateurs par les admins
+- ### Suppression d'un signalement par les admins
+- ### Accès aux statistiques
+- ### Carte globale avec tous les signalements (avec un code couleur)
+- ### Notification par mail (Mailgun):
+    - #### Création d'un signalement 
+    - #### maj du status d'un report
+    - #### création d'un commentaire
+    - #### inscription d'un user
+            Pour des raisons de simplicité et de démonstration (compte Mailgun gratuit), toutes les notifications sont envoyées vers une seule adresse email`
+- ### Types :
+    - #### Users :
+        - id
+        - email
+        - password
+        - created_at
+        - role
+        
+    - #### Reports :
+        - id
+        - user_id
+        - type
+        - description
+        - location
+        - incident_date
+        - status
+        - created_at
+        - latitude
+        - longitude
+        - is_anonyme
+
+    - #### Comments :
+        - id
+        - report_id
+        - user_id
+        - content
+        - created_at
 
 
 ## **Organisation du backend** :
@@ -112,3 +167,7 @@
         - updateReportStatus (reports.controller.ts)
         - register (auth.controller.ts)
         - createComment (comments.controller.ts)
+
+
+Projet réalisé par :
+***CAZENAVE Victor & CASTERAN Nolan***
